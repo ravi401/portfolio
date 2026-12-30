@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Model Designed from AI · Ravi Vanara</title>
+<meta name="description" content="An interactive 3D model of a masala machine cyclone, airlock and blower, designed with AI from photos and tape-measure sizes. Turn it, open it up and follow the air.">
+<meta property="og:title" content="3D Model Designed from AI"><meta property="og:image" content="cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,800;1,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03051a;--panel:#0a0e2c;--line:rgba(140,160,255,.18);--txt:#e9ecff;--mute:#a3abd6;--cyan:#5ef0ff;--serif:"Playfair Display",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--s1:#3987e5;--s2:#199e70;--s3:#c98500;--bar:#3987e5;--grid:#1d2450;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font:400 1rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--cyan)}.wrap{width:min(1240px,100% - 2.5rem);margin-inline:auto}
+header{padding:1.1rem 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font:900 1.25rem var(--serif);color:#fff;text-decoration:none}.logo span{color:var(--cyan)}.back{font-size:.9rem;text-decoration:none}
+h1{font:900 clamp(2.4rem,6vw,4.6rem)/1.02 var(--serif);letter-spacing:-.02em;text-wrap:balance;margin:1.2rem 0 .9rem}h1 em,h2 em{color:var(--cyan)}
+.lead{max-width:62ch;color:#cdd3f3;font-size:1.06rem}
+h2{font:900 clamp(1.7rem,3.6vw,2.7rem)/1.1 var(--serif);text-wrap:balance}
+section{padding:4.2rem 0 0}.intro{max-width:64ch;color:var(--mute);margin:.7rem 0 1.6rem}
+button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#stage{position:relative;height:min(78svh,760px);min-height:460px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(60% 55% at 55% 40%,#1b2262,#070a26 75%)}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab}#stage canvas:active{cursor:grabbing}
+.nogl::after{content:"This browser can't show 3D. The charts below still work.";position:absolute;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;color:var(--mute)}
+.seg{display:inline-flex;gap:3px;padding:4px;border-radius:12px;background:rgba(5,8,32,.82);border:1px solid var(--line)}
+.seg button,.pill{border:0;border-radius:9px;background:none;color:var(--mute);padding:.5rem .85rem;font-size:.88rem;font-weight:500;min-height:40px}
+.seg button:hover,.pill:hover{color:#fff}.seg [aria-pressed=true]{background:var(--cyan);color:#031018;font-weight:600}
+.tl{position:absolute;left:14px;top:14px;z-index:2;max-width:calc(100% - 28px)}.zoom{position:absolute;right:14px;bottom:14px;z-index:2;flex-direction:column}.zoom button{width:40px;padding:0;font-size:1.2rem}
+#part{position:absolute;left:14px;bottom:14px;z-index:2;max-width:calc(100% - 90px);padding:.5rem .85rem;border-radius:10px;background:rgba(5,8,32,.82);border:1px solid var(--line);font-size:.86rem;color:var(--mute)}#part strong{color:#fff;font-weight:600}
+.ctrls{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;margin-top:.9rem}
+.ctrls label{display:flex;align-items:center;gap:.7rem;font-size:.88rem;color:var(--mute)}input[type=range]{accent-color:var(--cyan);width:min(190px,40vw);height:32px}
+.pills{display:flex;flex-wrap:wrap;gap:.35rem}.pill{border:1px solid var(--line)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.4rem 2rem}
+.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.steps li{border-top:1px solid var(--line);padding-top:.9rem;color:var(--mute);font-size:.96rem}.steps b{display:block;color:#fff;font-weight:600;margin-bottom:.15rem}.steps i{font:500 .85rem var(--mono);color:var(--cyan);margin-right:.5rem}
+.key{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.88rem;color:var(--mute);margin:.9rem 0 0}.key span::before,.lg span::before{content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;background:var(--c);margin-right:.5rem}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.4rem;margin:2.2rem 0 0;padding:1.3rem 0;border-block:1px solid var(--line)}.figs div{font-size:.88rem;color:var(--mute)}.figs b{display:block;font:600 1.7rem/1.2 var(--sans);color:#fff}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}@media(max-width:860px){.charts{grid-template-columns:minmax(0,1fr)}}
+figure{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.2rem .8rem;position:relative;min-width:0}figure.w{grid-column:1/-1}
+figcaption b{display:block;font-weight:600;font-size:1.04rem;color:#fff;text-wrap:balance}figcaption{color:var(--mute);font-size:.88rem;margin-bottom:.7rem}
+svg.ch{display:block;width:100%;height:auto;overflow:visible}.ch text{fill:var(--mute);font:400 12px var(--sans);font-variant-numeric:tabular-nums}.ch .v{fill:#fff;font-weight:600}.ch .gl{stroke:var(--grid)}.ch .ref{stroke:#a3abd6;stroke-width:1.5;stroke-dasharray:6 4}.ch .hit{fill:transparent}
+.lg{display:flex;flex-wrap:wrap;gap:1.1rem;font-size:.86rem;color:var(--mute);margin:.2rem 0 .5rem}
+details{font-size:.86rem;color:var(--mute);margin-top:.4rem}summary{cursor:pointer;padding:.35rem 0}.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.35rem .8rem .35rem 0;border-bottom:1px solid var(--line);font-weight:400}th{color:#cdd3f3}
+#tt{position:fixed;z-index:20;pointer-events:none;background:#141a45;border:1px solid var(--line);border-radius:9px;padding:.45rem .7rem;font-size:.84rem;color:var(--mute);opacity:0;transition:opacity .12s;max-width:260px}#tt b{color:#fff}
+.air{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;margin-bottom:.8rem}.air label{color:#cdd3f3}.air input{width:min(420px,70vw)}.air output{font-weight:600;color:#fff;min-width:8.5ch;font-variant-numeric:tabular-nums}
+.note{border-left:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem;color:var(--mute);font-size:.94rem;margin-top:3rem}
+footer{padding:3rem 0 2.5rem;color:var(--mute);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="../">RAVI<span>.</span></a><a class="back" href="../#work">← Back to my work</a></header>
+<main>
+<h1>3D model designed <em>from AI</em></h1>
+<p class="lead">A masala machine's cyclone, rotary airlock and 2 HP blower, redesigned with AI from workshop photos and tape-measure sizes. Drag to turn it, open it up, and follow the air through it.</p>
+
+<section style="padding-top:1.8rem" aria-label="3D model">
+<div id="stage">
+  <div class="seg tl" role="group" aria-label="Inlet design"><button data-d="round" aria-pressed="false">Round</button><button data-d="square" aria-pressed="false">Square</button><button data-d="rect" aria-pressed="true">Rectangle</button></div>
+  <div id="part" aria-live="polite">Click any part to see what it is.</div>
+  <div class="seg zoom" role="group" aria-label="Zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
+</div>
+<div class="ctrls">
+  <div class="seg" role="group" aria-label="Show"><button data-t="flow" aria-pressed="true">Airflow</button><button data-t="xray" aria-pressed="false">X-ray</button><button data-t="cut" aria-pressed="false">Cut open</button><button data-t="rot" aria-pressed="true">Spin</button></div>
+  <label>Take apart <input id="ex" type="range" min="0" max="100" value="0"></label>
+  <div class="pills" role="group" aria-label="Look at"><button class="pill" data-v="home">Whole machine</button><button class="pill" data-v="inlet">Inlet</button><button class="pill" data-v="top">Blower</button><button class="pill" data-v="airlock">Airlock</button><button class="pill" data-v="bags">Bags</button></div>
+</div>
+<div class="key"><span style="--c:#ff7a4d">Air with masala, and the powder</span><span style="--c:#5ef0ff">Cleaned air</span></div>
+<div class="figs"><div><b>190+</b>separate parts in the model</div><div><b>3</b>inlet designs compared</div><div><b>77 → 71 in</b>airlock foot to motor top</div><div><b>1 → 3</b>filter bags</div><div><b>~460 kg</b>calculated weight</div></div>
+</section>
+
+<section aria-labelledby="how"><h2 id="how">How it <em>works</em></h2><p class="intro">The moving dots show the route. They are an illustration, not a flow simulation.</p>
+<ol class="steps five">
+<li><b><i>1</i>In from the grinder</b>Air carries the ground masala through the inlet pipe at about 20 m/s.</li>
+<li><b><i>2</i>Round and down</b>The air spins inside the cyclone. Heavier powder is thrown to the wall and slides down the cone.</li>
+<li><b><i>3</i>Out through the airlock</b>Eight turning vanes let the powder drop while keeping outside air from being sucked in.</li>
+<li><b><i>4</i>Up to the blower</b>Cleaned air turns and climbs the centre pipe into the blower wheel, which turns clockwise seen from above.</li>
+<li><b><i>5</i>Into three bags</b>The duct feeds three cloth bags. They hold back most of the fine dust that is left.</li>
+</ol></section>
+
+<section aria-labelledby="num"><h2 id="num">The numbers <em>behind it</em></h2><p class="intro">All figures are calculated estimates, not measurements on a machine. Move the airflow and the first two charts follow.</p>
+<div class="air"><label for="q">Airflow</label><input id="q" type="range" min="500" max="1300" step="10" value="972"><output id="qo" for="q"></output></div>
+<div class="charts">
+<figure id="c-speed"></figure><figure id="c-catch"></figure><figure id="c-press"></figure><figure id="c-clear"></figure><figure id="c-strong" class="w"></figure><figure id="c-size" class="w"></figure>
+</div></section>
+
+<section aria-labelledby="res"><h2 id="res">What it <em>showed</em></h2>
+<ul class="steps" style="margin-top:1.4rem">
+<li><b>Best new inlet: tall rectangle</b>All three catch about the same powder on paper. The rectangle, 180 × 75 mm, keeps dusty air furthest from the centre pipe.</li>
+<li><b>The old scroll cyclone was good</b>Its curved inlet needs about 13% less pressure than the best straight one. Easier to make is the new shape's real gain.</li>
+<li><b>Bags matter most</b>Three bags hold 4.2 m² of cloth. That is still less than ideal for the full airflow, so they need emptying often.</li>
+</ul></section>
+
+<section aria-labelledby="made"><h2 id="made">How it was <em>made</em></h2>
+<ol class="steps" style="margin-top:1.4rem">
+<li><b><i>1</i>Photos and sizes</b>Workshop photos, a short video and a few tape measurements of the real machine.</li>
+<li><b><i>2</i>AI builds the CAD</b>I described each change in plain words. AI drew every plate, pipe, vane and bolt as a solid part.</li>
+<li><b><i>3</i>Check, fail, fix</b>Parts were stress tested on screen. Flat inlet walls failed at 2 mm, so they became 3 mm with ribs.</li>
+<li><b><i>4</i>Compare and choose</b>Three versions side by side, with the maths next to them.</li>
+</ol>
+<p class="note">This is a design study. Some sizes were read from photos, welds and fatigue were not tested, and nothing here is a fabrication drawing. Spice dust can explode, so a real machine needs a qualified engineer and a dust explosion specialist before it is built.</p>
+</section>
+</main>
+<footer>Ravi Vanara · Rajkot · <a href="../#contact">Contact</a></footer>
+</div>
+<div id="tt" role="status"></div>
+<script src="model.js"></script><script src="viewer.js"></script><script src="charts.js"></script>
+</body></html>
